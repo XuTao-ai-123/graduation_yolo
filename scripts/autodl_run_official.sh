@@ -1,9 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ROOT="${PROJECT_ROOT:-/root/autodl-tmp/graduation_yolo}"
-DATA_YAML="${DATA_YAML:-/root/autodl-tmp/data/yolo_format/dataset.yaml}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/autodl_common.sh"
 
+PROJECT_ROOT="$(resolve_project_root)"
+DATA_YAML="$(resolve_data_yaml)"
+
+print_runtime_layout "$PROJECT_ROOT" "$DATA_YAML"
 cd "$PROJECT_ROOT"
 
 python src/train.py \

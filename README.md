@@ -206,6 +206,34 @@ python graduation_yolo/src/train.py \
   --name yolov8n_base_autodl
 ```
 
+建议把 AutoDL 操作固定成这三步：
+
+```bash
+cd /root/autodl-tmp/graduation_yolo
+git pull
+bash scripts/autodl_doctor.sh
+```
+
+如果标准数据目录丢失，但文件存储里仍有完整数据，可执行：
+
+```bash
+cd /root/autodl-tmp/graduation_yolo
+bash scripts/autodl_restore_data.sh
+```
+
+统一训练入口：
+
+```bash
+cd /root/autodl-tmp/graduation_yolo
+bash scripts/autodl_train.sh stage1
+bash scripts/autodl_train.sh stage2_ca
+bash scripts/autodl_train.sh stage2_cbam
+bash scripts/autodl_train.sh stage3_varifocal
+```
+
+完整约定见：
+`docs/single_source_of_truth.md`
+
 ## 4. 下一步怎么做（对齐你的开题报告）
 
 按你的“研究步骤”建议顺序：

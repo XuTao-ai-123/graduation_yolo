@@ -1,4 +1,5 @@
 import argparse
+import os
 
 from runtime import configure_runtime
 
@@ -30,6 +31,11 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+
+    if args.format in {"onnx", "engine"}:
+        # Keep training/eval behavior unchanged, only switch to ONNX-safe resize
+        # path while exporting models that include custom neck fusion blocks.
+        os.environ.setdefault("YOLO_EXPORT_ONNX_SAFE", "1")
 
     model = YOLO(args.weights)
     apply_attention_variant(model, variant=args.attention, layers_spec=args.attention_layers)

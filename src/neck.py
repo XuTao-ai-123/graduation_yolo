@@ -1,3 +1,4 @@
+import os
 from typing import Sequence
 
 import torch
@@ -27,8 +28,12 @@ def _get_detection_layers(model_like) -> Sequence[nn.Module]:
 def _resize_like(x: torch.Tensor, target_hw: tuple[int, int]) -> torch.Tensor:
     if x.shape[-2:] == target_hw:
         return x
-    if x.shape[-2] > target_hw[0] or x.shape[-1] > target_hw[1]:
+    export_onnx_safe = os.environ.get("YOLO_EXPORT_ONNX_SAFE", "0") == "1"
+    if not export_onnx_safe and (x.shape[-2] > target_hw[0] or x.shape[-1] > target_hw[1]):
         return F.adaptive_max_pool2d(x, target_hw)
+    # ONNX-safe fallback for export:
+    # adaptive_max_pool2d with shape-driven output can fail symbolic export.
+    # nearest resize keeps the graph exportable for both up/down sampling.
     return F.interpolate(x, size=target_hw, mode="nearest")
 
 

@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--attention_layers", type=str, default="", help="Optional comma-separated layer indices to override the attention preset.")
     p.add_argument("--neck_fusion", type=str, default="none", choices=NECK_FUSION_CHOICES, help="Optionally inject a neck/head fusion variant into a plain base model/checkpoint.")
     p.add_argument("--save", action="store_true", help="Save annotated images.")
-    p.add_argument("--project", type=str, default="outputs")
+    p.add_argument("--project", type=str, default="results/inference")
     p.add_argument("--name", type=str, default="infer_debug")
     return p.parse_args()
 

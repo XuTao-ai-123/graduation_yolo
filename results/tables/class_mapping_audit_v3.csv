@@ -1,0 +1,18 @@
+source,orig_id,orig_name,orig_boxes,preserved_boxes,preserved_files,selected_objects,selected_images,new_id,new_name,count,status,mapping_summary,sample_image
+MAST,0,a,637,637,142,,,0,ship,637,high_risk_id_reused_name_changed,0:ship=637,D:\Z\data\MAST\train\images\3dBV0L6pcJi_jpg.rf.1319d0ec82f2f679586310fb1d5e3e2a.jpg
+MAST,1,buoy,307,307,277,,,2,buoy,307,single_remap,2:buoy=307,D:\Z\data\MAST\train\images\1-otc_22_1img2_1_jpg.rf.d5f643542c2d78334b222596be77bea8.jpg
+MAST,2,civilianship,101,101,34,,,0,ship,101,single_remap,0:ship=101,D:\Z\data\MAST\train\images\img_102_jpg.rf.869674b82524d1237d56851ac751a069.jpg
+MAST,3,container,410,410,404,,,0,ship,410,single_remap,0:ship=410,D:\Z\data\MAST\train\images\2778062_jpg.rf.ecc8c3e9212d509d02a0f8bfd9145d0b.jpg
+MAST,4,cruise,928,928,541,,,0,ship,928,single_remap,0:ship=928,D:\Z\data\MAST\train\images\1001524_jpg.rf.bec7c609387eb1a74ff455cebdf63d81.jpg
+MAST,5,fish-b,515,515,407,,,1,boat,515,single_remap,1:boat=515,D:\Z\data\MAST\train\images\-2022-01-19-5-06-27_png_jpg.rf.448a8be4b453f43fd3bd17fc2c7a2035.jpg
+MAST,6,fishing ship,680,680,590,,,0,ship,680,single_remap,0:ship=680,D:\Z\data\MAST\train\images\fishing-0000_bmp_jpg.rf.9aae012587c44afc278ad903d23be16f.jpg
+MAST,7,human,2128,2125,1052,,,3,person,2125,single_remap,3:person=2125,D:\Z\data\MAST\train\images\10001_jpg.rf.7c31d839878a426d136e467db176e5b8.jpg
+MAST,8,tug boat,579,579,575,,,1,boat,579,single_remap,1:boat=579,D:\Z\data\MAST\train\images\Rebocador-0000_bmp_jpg.rf.9525fc09c79d788d6e1f5daee70812fd.jpg
+MAST,9,warship1,9,9,9,,,0,ship,9,single_remap,0:ship=9,D:\Z\data\MAST\train\images\img_223_jpg.rf.c09d9e070a17d4d39017f2a9afcd793b.jpg
+MAST,10,warship2,628,628,579,,,0,ship,628,single_remap,0:ship=628,D:\Z\data\MAST\train\images\1001804_jpg.rf.12d6c19b25b81d8502499763714607e3.jpg
+SeaShips,,bulk cargo carrier,,,,1952,1811,0,ship,1952,matched_files_only,0:ship=1952,
+SeaShips,,container ship,,,,901,898,0,ship,901,matched_files_only,0:ship=901,
+SeaShips,,fishing boat,,,,2190,1539,1,boat,2190,matched_files_only,1:boat=2190,
+SeaShips,,general cargo ship,,,,1505,1426,0,ship,1505,matched_files_only,0:ship=1505,
+SeaShips,,ore carrier,,,,2199,2084,0,ship,2199,matched_files_only,0:ship=2199,
+SeaShips,,passenger ship,,,,474,455,0,ship,474,matched_files_only,0:ship=474,

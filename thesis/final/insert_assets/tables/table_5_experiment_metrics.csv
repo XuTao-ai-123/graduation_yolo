@@ -1,0 +1,7 @@
+﻿run_name,model_init,attention,neck_fusion,cls_loss,imgsz,batch,epochs,precision,recall,mAP50,mAP50_95,time_seconds,time_hours
+yolov8n_base3,yolov8n.pt,none,none,bce,640,16,300,0.93255,0.91347,0.94684,0.66955,6237.57,1.73
+yolov8n_eca_neck3,yolov8n.pt,eca_neck,none,bce,640,16,300,0.92555,0.94544,0.95816,0.67031,7062.55,1.96
+yolov8n_ca_neck,yolov8n.pt,ca_neck,none,bce,640,16,300,0.91782,0.94119,0.95859,0.67257,6604.59,1.83
+yolov8n_cbam_neck,yolov8n.pt,cbam_neck,none,bce,640,16,300,0.92414,0.9413,0.95975,0.67269,6521.45,1.81
+yolov8n_varifocal3,yolov8n.pt,none,none,varifocal,640,16,300,0.57191,0.50333,0.45978,0.33094,6470.35,1.8
+yolov8n_cbam_neck_bifpn,yolov8n.pt,cbam_neck,bifpn_detect,bce,640,16,300,0.90333,0.93733,0.94901,0.67664,6347.95,1.76

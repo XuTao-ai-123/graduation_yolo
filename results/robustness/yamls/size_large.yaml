@@ -1,0 +1,9 @@
+train: D:\Z\data\yolo_format\train\images
+val: D:\Z\data\yolo_format\val\images
+test: D:\Z\graduation_yolo\outputs\robustness\lists\size_large.txt
+names:
+  0: ship
+  1: boat
+  2: buoy
+  3: person
+  4: dock

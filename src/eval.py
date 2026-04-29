@@ -12,7 +12,7 @@ from ultralytics import YOLO
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Validate YOLO model and print mAP/precision/recall.")
-    p.add_argument("--weights", type=str, required=True, help="Path to weights, e.g. outputs/name/weights/best.pt")
+    p.add_argument("--weights", type=str, required=True, help="Path to weights, e.g. models/core/name/weights/best.pt")
     p.add_argument("--data", type=str, required=True, help="Path to dataset.yaml.")
     p.add_argument("--imgsz", type=int, default=640)
     p.add_argument("--batch", type=int, default=16)

@@ -1,0 +1,7 @@
+﻿model,precision,recall,mAP50,mAP50_95,train_time_h
+yolov8n_base3,0.9325,0.9135,0.9468,0.6695,1.73
+yolov8n_eca_neck3,0.9255,0.9454,0.9582,0.6703,1.96
+yolov8n_ca_neck,0.9178,0.9412,0.9586,0.6726,1.83
+yolov8n_cbam_neck,0.9241,0.9413,0.9597,0.6727,1.81
+yolov8n_varifocal3,0.5719,0.5033,0.4598,0.3309,1.8
+yolov8n_cbam_neck_bifpn,0.9033,0.9373,0.949,0.6766,1.76

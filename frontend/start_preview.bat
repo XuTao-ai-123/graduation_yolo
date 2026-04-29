@@ -1,8 +1,13 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-where py >nul 2>nul
-if %errorlevel%==0 (
-  py -3 serve_local.py
-) else (
-  python serve_local.py
+
+where python >nul 2>nul
+if errorlevel 1 (
+  echo [frontend] Python not found in PATH.
+  pause
+  exit /b 1
 )
+
+python .\serve_local.py --open
+endlocal

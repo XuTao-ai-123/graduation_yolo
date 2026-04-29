@@ -1,36 +1,66 @@
-# Python
+# Python caches
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
 
 # Virtual environments
 .venv/
 venv/
 env/
 
-# IDE
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / editor
 .vscode/
 .idea/
 
-# Experiment artifacts
-runs/
-outputs/
-wandb/
+# Logs / temporary runtime files
+/logs/
+*.log
+*.tmp
+*.temp
+*.pid
+
+# Experiment artifacts and training outputs
+/runs/
+/outputs/
+/wandb/
+/mlruns/
+/models/
+/results/logs/
 
 # Local data or archives
-data/
+/data/
+/datasets/
+/downloads/
+/archives/
+/tools/ffmpeg/
 *.zip
 *.tar
 *.tar.gz
+*.tgz
 *.7z
+*.rar
 
 # Model export / weights
 *.pt
 *.onnx
 *.engine
 *.torchscript
+*.ckpt
+*.pth
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini

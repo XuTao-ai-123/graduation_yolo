@@ -1,23 +1,28 @@
-# Frontend Prototype
+# Frontend
 
-这是毕业设计系统的静态前端原型。
+毕业设计前端展示端，定位为单页集成检测控制台（图片/视频/摄像头）。
 
-## 预览方式
+## 页面入口
 
-直接在浏览器中打开：
+- `index.html`: 当前唯一正式入口。
 
-`frontend/index.html`
+## 核心文件
 
-## 当前包含页面
+- `app.js`: 交互逻辑（中英文、参数控制、媒体输入、推理调用）
+- `styles.css`: GUI 样式
+- `serve_local.py`: 本地静态服务 + 可选推理接口
+- `LOCAL_RUN.md`: 启动与演示说明
 
-- 首页
-- 智能检测工作台
-- 模型对比页
-- 历史记录页
-- 系统说明页
+## 关键特性
 
-## 说明
+- 单页布局：控制、显示、结果同屏。
+- 输入源：`图片 / 视频 / 摄像头`。
+- 参数可调：`conf / iou / max_det / imgsz / frame_interval / class filter / box style`。
+- 推理策略：默认只接受真实后端推理，不自动 mock，不默认回退通用权重。
 
-- 这是无依赖静态原型，便于快速答辩演示和后续二次开发。
-- 检测页中的上传、模型切换、阈值变化和“开始检测”是前端交互模拟。
-- 后续可以把该原型迁移到 Flask、FastAPI 或前后端分离工程中。
+## 推荐启动
+
+```powershell
+cd d:\Z\graduation_yolo\frontend
+python serve_local.py --infer --device cpu --imgsz 512 --weights "D:\Z\graduation_yolo\models\core\yolov8n_cbam_neck\weights\best.pt" --open
+```

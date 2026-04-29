@@ -28,7 +28,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--weight_decay", type=float, default=0.0005)
     p.add_argument("--device", type=str, default="0", help="''0'' for GPU 0; 'cpu' for CPU.")
     p.add_argument("--workers", type=int, default=8)
-    p.add_argument("--project", type=str, default="outputs")
+    p.add_argument("--project", type=str, default="models/experiments")
     p.add_argument("--name", type=str, default="yolov8n_base")
     p.add_argument("--resume", type=str, default="", help="Optional checkpoint path to resume training.")
     p.add_argument("--seed", type=int, default=0)

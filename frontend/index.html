@@ -1,444 +1,464 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>水面目标智能检测系统</title>
-  <link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-  <div class="page-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">WS</div>
-        <div class="brand-copy">
-          <span class="eyebrow">Graduation Project</span>
-          <h1>水面目标智能检测系统</h1>
-        </div>
-      </div>
-      <nav class="main-nav" aria-label="主导航">
-        <button class="nav-link is-active" data-target="home">首页</button>
-        <button class="nav-link" data-target="detect">智能检测</button>
-        <button class="nav-link" data-target="lab">模型对比</button>
-        <button class="nav-link" data-target="history">历史记录</button>
-        <button class="nav-link" data-target="about">系统说明</button>
-      </nav>
-      <button class="ghost-button" data-target="detect">立即体验</button>
-    </header>
-
-    <main class="content">
-      <section class="panel is-visible" id="home">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">Water-Surface Multi-Object Detection</span>
-            <h2>把实验结果变成可展示、可操作、可答辩的系统界面</h2>
-            <p>
-              系统面向船舶、浮标、人员与码头等水面目标场景，支持图像检测、模型切换、
-              实验对比与结果可视化，适合作为毕业设计的演示入口。
-            </p>
-            <div class="hero-actions">
-              <button class="primary-button" data-target="detect">进入检测工作台</button>
-              <button class="secondary-button" data-target="lab">查看实验对比</button>
-            </div>
-            <div class="hero-tags">
-              <span>YOLOv8n Baseline</span>
-              <span>ECA Neck Ablation</span>
-              <span>BiFPN-Style Planned</span>
-            </div>
-          </div>
-
-          <div class="hero-stage">
-            <div class="mock-screen">
-              <div class="screen-glow"></div>
-              <div class="screen-caption">
-                <span>Live Preview</span>
-                <strong>Stage 1 Test Result</strong>
-              </div>
-              <div class="water-scene">
-                <div class="box ship">ship 0.94</div>
-                <div class="box dock">dock 0.91</div>
-                <div class="box boat">boat 0.97</div>
-                <div class="wave wave-a"></div>
-                <div class="wave wave-b"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat-card accent-blue">
-            <span class="stat-label">数据总量</span>
-            <strong class="stat-value">5,490</strong>
-            <p>图像数量，覆盖 train / val / test 三个划分。</p>
-          </article>
-          <article class="stat-card accent-cyan">
-            <span class="stat-label">标注框数量</span>
-            <strong class="stat-value">7,444</strong>
-            <p>包含 ship、boat、buoy、person、dock 五类目标。</p>
-          </article>
-          <article class="stat-card accent-amber">
-            <span class="stat-label">阶段 1 最强 Recall</span>
-            <strong class="stat-value">0.958</strong>
-            <p>`yolov8n_eca_neck` 在测试集上的召回率更高。</p>
-          </article>
-          <article class="stat-card accent-coral">
-            <span class="stat-label">基线 mAP50-95</span>
-            <strong class="stat-value">0.704</strong>
-            <p>`yolov8n_base` 在测试集高 IoU 指标上暂时更优。</p>
-          </article>
-        </div>
-
-        <div class="home-columns">
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Dataset Profile</span>
-              <h3>数据集与场景风险</h3>
-            </div>
-            <ul class="bullet-list">
-              <li>图像分辨率统一为 1920×1080，利于演示页面统一布局。</li>
-              <li>`buoy` 与 `person` 属于少样本类别，小目标和类别不均衡是核心难点。</li>
-              <li>场景以水面船舶、码头、人员和浮标为主，适合做港航安全方向展示。</li>
-            </ul>
-          </article>
-
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Current Milestone</span>
-              <h3>阶段 1 实验结论</h3>
-            </div>
-            <div class="metric-rows">
-              <div class="metric-row">
-                <span>Base Test</span>
-                <strong>P 0.939 / R 0.902 / mAP50 0.962</strong>
-              </div>
-              <div class="metric-row">
-                <span>ECA Test</span>
-                <strong>P 0.931 / R 0.958 / mAP50 0.968</strong>
-              </div>
-            </div>
-            <p class="card-note">
-              ECA 版本更偏向于提升检出能力，而基线在更严格的 IoU 指标上保持了更稳定的定位表现。
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Demo Flow</span>
-              <h3>答辩展示建议流程</h3>
-            </div>
-            <ol class="step-list">
-              <li>首页介绍任务背景、类别构成和实验进展。</li>
-              <li>进入检测页上传样例，展示目标框与类别统计。</li>
-              <li>切到模型对比页，说明 ECA 与基线的优缺点差异。</li>
-            </ol>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="detect">
-        <div class="section-header">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WATER-YOLO DETECTION SYSTEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="sea-app">
+      <header class="top-header panel card">
+        <div class="brand-wrap">
+          <div class="brand-mark">W</div>
           <div>
-            <span class="eyebrow">Detect Workspace</span>
-            <h2>智能检测工作台</h2>
-          </div>
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span id="run-status">待开始</span>
+            <h1>WATER-YOLO DETECTION SYSTEM</h1>
+            <p data-i18n="subtitle">水域多目标检测与实验展示系统</p>
           </div>
         </div>
+        <div class="header-statuses">
+          <div class="status-chip">
+            <span class="label" data-i18n="backend">后端</span>
+            <b id="backendBadge" class="bad">OFFLINE</b>
+          </div>
+          <div class="status-chip">
+            <span class="label" data-i18n="detect_status">检测状态</span>
+            <b id="detectBadge" class="ok">READY</b>
+          </div>
+          <div class="status-chip model-chip">
+            <span class="label" data-i18n="model_display">展示模型</span>
+            <b id="headerModel">--</b>
+          </div>
+          <span class="build-chip">UI 2026.04</span>
+          <button id="langBtn" class="lang-btn" type="button">EN</button>
+        </div>
+      </header>
 
-        <div class="detect-layout">
-          <aside class="control-card">
-            <h3>推理控制面板</h3>
-            <label class="dropzone" for="media-input">
-              <input id="media-input" type="file" accept="image/*,video/*" hidden>
-              <span class="dropzone-icon">+</span>
-              <strong id="file-label">上传图片或视频</strong>
-              <span>支持 JPG / PNG / MP4，当前为静态原型演示。</span>
-            </label>
+      <nav class="top-nav panel card">
+        <button class="nav-tab active" data-tab="workbench" data-i18n="tab_workbench">检测工作台</button>
+        <button class="nav-tab" data-tab="compare" data-i18n="tab_compare">实验对比</button>
+        <button class="nav-tab" data-tab="system" data-i18n="tab_system">系统与日志</button>
+      </nav>
 
-            <div class="field-group">
-              <span class="field-label">模型选择</span>
-              <div class="model-grid" id="model-grid">
-                <button class="model-chip is-selected" data-model="base">YOLOv8n Base</button>
-                <button class="model-chip" data-model="eca">YOLOv8n + ECA</button>
-                <button class="model-chip is-disabled" data-model="bifpn">YOLOv8n + BiFPN</button>
-                <button class="model-chip is-disabled" data-model="combo">ECA + BiFPN</button>
+      <main class="tab-host">
+        <section id="tabWorkbench" class="tab-panel active" data-tab-panel="workbench">
+          <div class="wb-grid">
+            <aside class="wb-left">
+              <section class="flow-card panel card">
+                <h3 data-i18n="flow_title">检测流程</h3>
+                <ul class="flow-steps">
+                  <li class="step-item active">
+                    <span class="step-num">1</span>
+                    <div class="step-copy">
+                      <b data-i18n="step_input_title">选择输入</b>
+                      <small data-i18n="step_input_desc">图片 / 视频 / 摄像头</small>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">2</span>
+                    <div class="step-copy">
+                      <b data-i18n="step_model_title">选择模型</b>
+                      <small data-i18n="step_model_desc">可查看模型适用场景</small>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">3</span>
+                    <div class="step-copy">
+                      <b data-i18n="step_param_title">设置参数</b>
+                      <small data-i18n="step_param_desc">支持快速预设与细调</small>
+                    </div>
+                  </li>
+                  <li class="step-item">
+                    <span class="step-num">4</span>
+                    <div class="step-copy">
+                      <b data-i18n="step_result_title">开始检测</b>
+                      <small data-i18n="step_result_desc">获取结论与明细结果</small>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+
+              <details class="ctrl-card panel" open>
+                <summary data-i18n="sec_input">输入源</summary>
+                <div class="source-grid">
+                  <button id="btnInputImage" class="source-btn active" type="button" data-i18n="btn_image">图片</button>
+                  <button id="btnInputVideo" class="source-btn" type="button" data-i18n="btn_video">视频</button>
+                  <button id="btnInputWebcam" class="source-btn" type="button" data-i18n="btn_webcam">摄像头</button>
+                </div>
+                <div class="form-col">
+                  <button id="btnUpload" class="mini-btn" type="button" data-i18n="upload">上传</button>
+                  <p class="hint-line" data-i18n="drop_hint">拖拽文件到此处，或点击上传</p>
+                  <input id="imageInput" type="file" accept="image/*" hidden />
+                  <input id="videoInput" type="file" accept="video/*" hidden />
+                </div>
+              </details>
+
+              <details class="ctrl-card panel" open>
+                <summary data-i18n="sec_model">模型选择</summary>
+                <div class="model-select-wrap">
+                  <select id="modelSelect"></select>
+                  <button id="btnReloadBackend" class="mini-btn" type="button" data-i18n="refresh">刷新</button>
+                </div>
+                <p id="modelCountHint" class="hint-line">--</p>
+                <p id="modelHint" class="hint-line">--</p>
+                <div id="modelScenarioBubble" class="model-bubble" hidden>
+                  <strong id="modelScenarioTitle">--</strong>
+                  <span id="modelScenarioText">--</span>
+                </div>
+              </details>
+
+              <details class="ctrl-card panel" open>
+                <summary data-i18n="sec_weights">权重策略</summary>
+                <div class="form-col">
+                  <label for="weightPolicySelect" data-i18n="weight_policy">策略</label>
+                  <select id="weightPolicySelect">
+                    <option value="auto_model" data-i18n="weight_auto">按模型自动</option>
+                    <option value="latest" data-i18n="weight_latest">最新 best.pt</option>
+                    <option value="custom" data-i18n="weight_custom">自定义路径</option>
+                  </select>
+                  <label for="customWeightsInput" data-i18n="custom_weights">自定义权重</label>
+                  <input id="customWeightsInput" type="text" placeholder="/root/.../best.pt" />
+                  <p id="weightHint" class="hint-line">--</p>
+                </div>
+              </details>
+
+              <details class="ctrl-card panel" open>
+                <summary data-i18n="sec_params">检测参数</summary>
+                <div class="form-col">
+                  <span class="block-label" data-i18n="param_preset">参数预设</span>
+                  <div class="preset-row">
+                    <button class="preset-btn" type="button" data-preset="fast" data-i18n="preset_fast">快速</button>
+                    <button class="preset-btn active" type="button" data-preset="balanced" data-i18n="preset_balanced">平衡</button>
+                    <button class="preset-btn" type="button" data-preset="accurate" data-i18n="preset_accurate">高精度</button>
+                    <button class="preset-btn" type="button" data-preset="small" data-i18n="preset_small">小目标优先</button>
+                  </div>
+                </div>
+
+                <section id="smartAssistCard" class="smart-assist">
+                  <div class="smart-assist-head">
+                    <strong data-i18n="smart_title">智能建议</strong>
+                    <button id="btnApplySuggest" class="mini-btn" type="button" data-i18n="smart_apply">应用建议阈值</button>
+                  </div>
+                  <div class="detect-mode-row">
+                    <span class="detect-mode-title" data-i18n="detect_mode_title">检测策略</span>
+                    <div class="detect-mode-buttons">
+                      <button id="btnDetectModeFast" class="detect-mode-btn" type="button" data-mode="fast" data-i18n="detect_mode_fast">快速模式</button>
+                      <button id="btnDetectModeRobust" class="detect-mode-btn active" type="button" data-mode="robust" data-i18n="detect_mode_robust">稳健模式(推荐)</button>
+                      <button id="btnDetectModeFull" class="detect-mode-btn" type="button" data-mode="full" data-i18n="detect_mode_full">全模型强制模式</button>
+                    </div>
+                  </div>
+                  <p id="detectModeHint" class="detect-mode-hint">先单模型检测，不稳定时自动触发全模型双重检测。</p>
+                  <p id="smartSuggestText" class="smart-assist-text" data-i18n="smart_wait">上传样本后将自动给出建议阈值。</p>
+                  <div class="smart-assist-actions">
+                    <label class="smart-auto-toggle" for="autoDualCheck">
+                      <input id="autoDualCheck" type="checkbox" checked />
+                      <span data-i18n="smart_auto_toggle">结果波动时自动双重检测</span>
+                    </label>
+                    <button id="btnDualCheck" class="mini-btn" type="button" data-i18n="smart_dual_run">执行全模型双重检测</button>
+                  </div>
+                  <p id="dualCheckStatus" class="dualcheck-status" data-i18n="dualcheck_idle">双重检测待命（点击“执行全模型双重检测”）</p>
+                </section>
+
+                <div class="param-grid">
+                  <label>
+                    <span data-i18n="param_conf">conf（置信度阈值）</span>
+                    <output id="confValue">0.30</output>
+                    <input id="confSlider" type="range" min="0.01" max="0.99" step="0.01" value="0.30" />
+                  </label>
+                  <label>
+                    <span data-i18n="param_iou">iou（NMS阈值）</span>
+                    <output id="iouValue">0.50</output>
+                    <input id="iouSlider" type="range" min="0.10" max="0.95" step="0.01" value="0.50" />
+                  </label>
+                  <label>
+                    <span data-i18n="param_imgsz">imgsz（推理尺寸）</span>
+                    <input id="imgszInput" type="number" min="320" max="1920" step="32" value="896" />
+                  </label>
+                  <label>
+                    <span data-i18n="param_max_det">max_det（最多目标数）</span>
+                    <input id="maxDetInput" type="number" min="1" max="1000" step="1" value="120" />
+                  </label>
+                  <label>
+                    <span data-i18n="param_tile_size">tile_size（切片尺寸）</span>
+                    <input id="tileSizeInput" type="number" min="0" max="2048" step="32" value="0" />
+                  </label>
+                  <label>
+                    <span data-i18n="param_tile_overlap">tile_overlap（切片重叠率）</span>
+                    <input id="tileOverlapInput" type="number" min="0" max="0.95" step="0.01" value="0.25" />
+                  </label>
+                </div>
+
+                <div class="split-line"></div>
+                <p class="sub-title">STREAM</p>
+
+                <div class="param-grid">
+                  <label>
+                    <span data-i18n="frame_interval">视频间隔(ms)（流式抽帧）</span>
+                    <input id="frameIntervalInput" type="number" min="200" max="5000" step="100" value="700" />
+                  </label>
+                  <label>
+                    <span data-i18n="class_filter">类别过滤（仅显示选中类）</span>
+                    <select id="classFilterSelect">
+                      <option value="all" data-i18n="all">全部</option>
+                      <option value="ship">ship</option>
+                      <option value="boat">boat</option>
+                      <option value="buoy">buoy</option>
+                      <option value="person">person</option>
+                      <option value="dock">dock</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-i18n="param_min_area">min_area（最小面积过滤）</span>
+                    <input id="minAreaInput" type="number" min="0" step="100" value="0" />
+                  </label>
+                </div>
+              </details>
+            </aside>
+
+            <section class="wb-center panel card">
+              <div class="frame-head">
+                <div class="head-badges">
+                  <span id="sourceBadge" class="pill">IMAGE</span>
+                  <span id="modeBadge" class="pill">IDLE</span>
+                </div>
+                <p class="frame-tip" data-i18n="frame_tip">预览区固定比例显示，检测框叠加在原图上方</p>
+              </div>
+
+              <div class="preview-shell">
+                <div id="previewStage" class="preview-stage">
+                  <img id="previewImage" alt="preview" />
+                  <video id="previewVideo" playsinline></video>
+                  <canvas id="frameCanvas" style="display: none"></canvas>
+                  <div id="overlayLayer" class="overlay-layer"></div>
+                  <div id="emptyState" class="empty-state" data-i18n="drop_hint">拖拽文件到此处，或点击上传</div>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button id="btnStart" class="action-btn primary" type="button" data-i18n="start_detect">开始检测</button>
+                <button id="btnStop" class="action-btn" type="button" data-i18n="stop">停止</button>
+                <button id="btnClear" class="action-btn" type="button" data-i18n="clear">清空</button>
+                <button id="btnSave" class="action-btn" type="button" data-i18n="save">保存结果</button>
+              </div>
+            </section>
+
+            <aside class="wb-right panel card">
+              <section class="verdict-card">
+                <h3 data-i18n="result_verdict">检测结论</h3>
+                <div class="verdict-main">
+                  <span id="resultVerdictTag" class="verdict-tag neutral">待检测</span>
+                  <p id="resultVerdictText">完成一次检测后将在此给出结论建议。</p>
+                </div>
+                <div class="kpi-boxes">
+                  <article class="kpi-box">
+                    <span data-i18n="kpi_targets">目标数</span>
+                    <b id="resultCount">0</b>
+                    <small id="resultCountStatus">--</small>
+                  </article>
+                  <article class="kpi-box">
+                    <span data-i18n="kpi_conf">平均置信度</span>
+                    <b id="resultAvgConf">0.00</b>
+                    <small id="resultAvgConfStatus">--</small>
+                  </article>
+                  <article class="kpi-box">
+                    <span data-i18n="kpi_latency">时延(ms)</span>
+                    <b id="resultLatency">--</b>
+                    <small id="resultLatencyStatus">--</small>
+                  </article>
+                </div>
+              </section>
+
+              <section>
+                <h4 data-i18n="class_stats">类别统计</h4>
+                <ul id="classCountList" class="class-count-list">
+                  <li data-i18n="class_empty">无目标</li>
+                </ul>
+              </section>
+
+              <section>
+                <h4 data-i18n="det_table">检测明细</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="th_class">类别</th>
+                        <th data-i18n="th_conf">置信度</th>
+                        <th data-i18n="th_box">框</th>
+                      </tr>
+                    </thead>
+                    <tbody id="resultTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+            </aside>
+          </div>
+
+          <section id="runtimeLogPanel" class="runtime-log panel collapsed">
+            <div class="runtime-log-head">
+              <h3 data-i18n="runtime_log">运行日志</h3>
+              <div class="log-tools">
+                <span id="runtimeLogCount">0 条</span>
+                <button id="btnLogToggle" class="mini-btn" type="button" data-i18n="expand">展开</button>
+                <button id="btnLogDownload" class="mini-btn" type="button" data-i18n="download">下载</button>
+                <button id="btnLogClear" class="mini-btn" type="button" data-i18n="clear">清空</button>
               </div>
             </div>
+            <ul id="runtimeLogList" class="log-list"></ul>
+          </section>
+        </section>
 
-            <div class="field-group">
-              <label for="conf-slider" class="field-label">置信度阈值 <strong id="conf-value">0.35</strong></label>
-              <input id="conf-slider" class="range-slider" type="range" min="0.1" max="0.9" step="0.01" value="0.35">
+        <section id="tabCompare" class="tab-panel" data-tab-panel="compare">
+          <section class="panel card compare-summary">
+            <article class="cmp-kpi">
+              <span data-i18n="exp_best50">mAP50 最优</span>
+              <b id="cmpBest50Model">--</b>
+              <small id="cmpBest50Value">--</small>
+            </article>
+            <article class="cmp-kpi">
+              <span data-i18n="exp_best95">mAP50-95 最优</span>
+              <b id="cmpBest95Model">--</b>
+              <small id="cmpBest95Value">--</small>
+            </article>
+            <article class="cmp-kpi">
+              <span data-i18n="exp_reco">推荐主线</span>
+              <b id="cmpRecoModel">--</b>
+              <small id="cmpRecoText">--</small>
+            </article>
+          </section>
+
+          <section class="panel card compare-actions">
+            <button id="btnCompareBenchmark" class="mini-btn" type="button" data-i18n="exp_run_all">全模型实测（当前样本）</button>
+            <div class="compare-topn-wrap">
+              <label class="compare-topn-label">
+                <span data-i18n="exp_topn">图表展示模型数</span>
+                <select id="compareTopN">
+                  <option value="8">8</option>
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                </select>
+              </label>
+              <small id="compareTopHint" class="compare-topn-hint">图表展示前 8 名，完整数据见下方表格</small>
             </div>
-
-            <div class="field-group">
-              <label for="iou-slider" class="field-label">IoU 阈值 <strong id="iou-value">0.50</strong></label>
-              <input id="iou-slider" class="range-slider" type="range" min="0.3" max="0.9" step="0.01" value="0.50">
-            </div>
-
-            <div class="button-row">
-              <button class="primary-button wide-button" id="run-detect">开始检测</button>
-              <button class="secondary-button wide-button">导出结果</button>
-            </div>
-          </aside>
-
-          <section class="viewer-card">
-            <div class="viewer-toolbar">
-              <div class="toolbar-tabs">
-                <button class="mini-tab is-active">检测结果</button>
-                <button class="mini-tab">原始输入</button>
+            <div class="compare-run-wrap">
+              <div class="compare-live-line">
+                <span id="compareLiveDot" class="compare-live-dot idle"></span>
+                <span id="compareBenchmarkStatus" class="compare-status" data-i18n="exp_idle">尚未执行动态实测</span>
               </div>
-              <span class="mini-hint" id="active-model-label">当前模型：YOLOv8n Base</span>
-            </div>
-
-            <div class="result-stage" id="result-stage">
-              <div class="scene-overlay base-theme"></div>
-              <div class="box ship top-left">ship 0.94</div>
-              <div class="box dock lower-right">dock 0.90</div>
-              <div class="box boat upper-right">boat 0.96</div>
-            </div>
-
-            <div class="insight-grid">
-              <article class="insight-card">
-                <span>推理耗时</span>
-                <strong id="latency-value">28 ms</strong>
-              </article>
-              <article class="insight-card">
-                <span>目标数量</span>
-                <strong id="instance-value">3</strong>
-              </article>
-              <article class="insight-card">
-                <span>主导类别</span>
-                <strong id="top-class-value">boat</strong>
-              </article>
-            </div>
-
-            <div class="detection-list" id="detection-list">
-              <div class="detection-item">
-                <span class="badge ship-badge">ship</span>
-                <strong>0.94</strong>
-                <span>左上主航道</span>
+              <div class="compare-progress-track">
+                <i id="compareProgressBar" class="compare-progress-fill"></i>
               </div>
-              <div class="detection-item">
-                <span class="badge boat-badge">boat</span>
-                <strong>0.96</strong>
-                <span>右上小型船只</span>
-              </div>
-              <div class="detection-item">
-                <span class="badge dock-badge">dock</span>
-                <strong>0.90</strong>
-                <span>右下岸边设施</span>
-              </div>
+              <div id="compareProgressText" class="compare-progress-text">--</div>
             </div>
           </section>
+
+          <div class="compare-grid">
+            <section class="panel card compare-chart-card">
+              <h3 data-i18n="exp_chart">实验对比图</h3>
+              <canvas id="compareCanvas" width="1200" height="340"></canvas>
+            </section>
+            <section class="panel card compare-table-card">
+              <h3 data-i18n="exp_table">详细实验数据</h3>
+              <div class="table-wrap big">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="model">模型</th>
+                      <th data-i18n="tag">标签</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>mAP50</th>
+                      <th>mAP50-95</th>
+                      <th data-i18n="time_ms">训练时长(s)</th>
+                      <th data-i18n="exp_delta95">相对基线 Δ95</th>
+                      <th data-i18n="rt_count">实测目标数</th>
+                      <th data-i18n="rt_conf">实测均值置信度</th>
+                      <th data-i18n="rt_latency">实测时延(ms)</th>
+                      <th data-i18n="rt_score">实测评分</th>
+                      <th data-i18n="remark">备注</th>
+                    </tr>
+                  </thead>
+                  <tbody id="compareTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="tabSystem" class="tab-panel" data-tab-panel="system">
+          <div class="system-head panel card">
+            <h3 data-i18n="sys_title">系统状态与日志</h3>
+            <p data-i18n="sys_subtitle">后端连接、环境检测、完整运行日志</p>
+          </div>
+          <div class="system-grid">
+            <section class="panel card sys-cards">
+              <article class="sys-stat">
+                <span data-i18n="backend_link">后端连接</span>
+                <b id="sysBackendStat">OFFLINE</b>
+              </article>
+              <article class="sys-stat">
+                <span data-i18n="warn_count">警告</span>
+                <b id="sysWarnCount">0</b>
+              </article>
+              <article class="sys-stat">
+                <span data-i18n="error_count">错误</span>
+                <b id="sysErrorCount">0</b>
+              </article>
+              <article class="sys-stat">
+                <span data-i18n="latest_weights">最新权重</span>
+                <b id="sysLatestWeights">--</b>
+              </article>
+              <article class="sys-stat">
+                <span data-i18n="model_count">模型数量</span>
+                <b id="sysModelCount">0</b>
+              </article>
+            </section>
+
+            <section class="panel card sys-log-panel">
+              <div class="sys-log-head">
+                <h3 data-i18n="full_log">完整运行日志</h3>
+                <div class="filter-row">
+                  <button class="filter-btn active" data-log-filter="all" data-i18n="all">全部</button>
+                  <button class="filter-btn" data-log-filter="info">INFO</button>
+                  <button class="filter-btn" data-log-filter="warn">WARN</button>
+                  <button class="filter-btn" data-log-filter="error">ERROR</button>
+                  <button class="filter-btn" data-log-filter="success">SUCCESS</button>
+                </div>
+              </div>
+              <ul id="systemLogList" class="log-list large"></ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="videoCompatPopup" class="video-compat-popup" hidden>
+      <section class="video-compat-card" role="dialog" aria-modal="false" aria-labelledby="videoCompatTitle">
+        <div class="video-compat-head">
+          <strong id="videoCompatTitle" data-i18n="video_popup_title">视频格式兼容提示</strong>
+          <button id="btnVideoCompatClose" class="mini-btn" type="button" data-i18n="video_popup_close">我知道了</button>
+        </div>
+        <p id="videoCompatDesc" class="video-compat-desc">检测到 AVI 文件。浏览器可能黑屏或卡在 0:00，建议先转码为 MP4(H.264)。</p>
+        <p class="video-compat-label" data-i18n="video_popup_cmd_label">推荐转码命令</p>
+        <code id="videoCompatCmd" class="video-compat-cmd">ffmpeg -i "input.avi" -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an "output_h264.mp4"</code>
+        <div id="videoCompatProgressWrap" class="video-compat-progress" hidden>
+          <div class="video-compat-progress-track">
+            <i id="videoCompatProgressBar" class="video-compat-progress-fill"></i>
+          </div>
+          <div id="videoCompatProgressText" class="video-compat-progress-text">转码中...</div>
+        </div>
+        <div class="video-compat-actions">
+          <button id="btnVideoCompatTranscode" class="mini-btn" type="button" data-i18n="video_popup_auto_transcode">一键自动转码</button>
+          <button id="btnVideoCompatCopy" class="mini-btn" type="button" data-i18n="video_popup_copy">复制命令</button>
         </div>
       </section>
+    </div>
 
-      <section class="panel" id="lab">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">Model Lab</span>
-            <h2>模型对比与实验结论</h2>
-          </div>
-          <div class="compare-caption">测试集阶段 1 正式结果</div>
-        </div>
-
-        <div class="lab-grid">
-          <article class="compare-card">
-            <div class="compare-head">
-              <h3>YOLOv8n Base</h3>
-              <span class="tag neutral-tag">Baseline</span>
-            </div>
-            <ul class="metric-list">
-              <li><span>Precision</span><strong>0.939</strong></li>
-              <li><span>Recall</span><strong>0.902</strong></li>
-              <li><span>mAP50</span><strong>0.962</strong></li>
-              <li><span>mAP50-95</span><strong>0.704</strong></li>
-            </ul>
-          </article>
-
-          <article class="compare-card featured-card">
-            <div class="compare-head">
-              <h3>YOLOv8n + ECA Neck</h3>
-              <span class="tag accent-tag">Stage 1 Focus</span>
-            </div>
-            <ul class="metric-list">
-              <li><span>Precision</span><strong>0.931</strong></li>
-              <li><span>Recall</span><strong>0.958</strong></li>
-              <li><span>mAP50</span><strong>0.968</strong></li>
-              <li><span>mAP50-95</span><strong>0.694</strong></li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="bars-card">
-          <div class="bar-row">
-            <div class="bar-copy">
-              <span>Precision</span>
-              <strong>Base 优势</strong>
-            </div>
-            <div class="dual-bar">
-              <div class="bar-track"><div class="bar-fill bar-base" style="width:93.9%"></div></div>
-              <div class="bar-track"><div class="bar-fill bar-eca" style="width:93.1%"></div></div>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div class="bar-copy">
-              <span>Recall</span>
-              <strong>ECA 优势</strong>
-            </div>
-            <div class="dual-bar">
-              <div class="bar-track"><div class="bar-fill bar-base" style="width:90.2%"></div></div>
-              <div class="bar-track"><div class="bar-fill bar-eca" style="width:95.8%"></div></div>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div class="bar-copy">
-              <span>mAP50</span>
-              <strong>ECA 小幅领先</strong>
-            </div>
-            <div class="dual-bar">
-              <div class="bar-track"><div class="bar-fill bar-base" style="width:96.2%"></div></div>
-              <div class="bar-track"><div class="bar-fill bar-eca" style="width:96.8%"></div></div>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div class="bar-copy">
-              <span>mAP50-95</span>
-              <strong>Base 更稳</strong>
-            </div>
-            <div class="dual-bar">
-              <div class="bar-track"><div class="bar-fill bar-base" style="width:70.4%"></div></div>
-              <div class="bar-track"><div class="bar-fill bar-eca" style="width:69.4%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="insight-panels">
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Interpretation</span>
-              <h3>实验结果如何解释</h3>
-            </div>
-            <p>
-              ECA 模块增强了通道关注能力，在测试集上明显提高了召回率和 mAP50，
-              说明模型更倾向于“把目标找出来”。但在 mAP50-95 上略低于基线，
-              这意味着高 IoU 条件下的边界定位稳定性仍有进一步优化空间。
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Next Experiment</span>
-              <h3>后续实验入口</h3>
-            </div>
-            <ul class="bullet-list">
-              <li>继续验证 `BiFPN-style detect adapter` 是否改善多尺度特征表达。</li>
-              <li>进行 `ECA + BiFPN` 组合实验，看能否兼顾召回与定位精度。</li>
-              <li>用鲁棒性分组评估弱光与小目标场景表现。</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section class="panel" id="history">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">History</span>
-            <h2>检测记录与实验运行</h2>
-          </div>
-          <div class="compare-caption">原型页面示例数据</div>
-        </div>
-
-        <div class="table-card">
-          <div class="table-row table-head">
-            <span>时间</span>
-            <span>文件</span>
-            <span>模型</span>
-            <span>目标数</span>
-            <span>耗时</span>
-            <span>状态</span>
-          </div>
-          <div class="table-row">
-            <span>2026-04-06 20:31</span>
-            <span>harbor_case_01.jpg</span>
-            <span>yolov8n_eca_neck</span>
-            <span>3</span>
-            <span>28 ms</span>
-            <span class="status-ok">已完成</span>
-          </div>
-          <div class="table-row">
-            <span>2026-04-06 20:19</span>
-            <span>ferry_lane_02.jpg</span>
-            <span>yolov8n_base</span>
-            <span>4</span>
-            <span>25 ms</span>
-            <span class="status-ok">已完成</span>
-          </div>
-          <div class="table-row">
-            <span>2026-04-05 21:04</span>
-            <span>stage1_test_eval</span>
-            <span>test split</span>
-            <span>729</span>
-            <span>2.8 s</span>
-            <span class="status-warn">已归档</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" id="about">
-        <div class="section-header">
-          <div>
-            <span class="eyebrow">About System</span>
-            <h2>系统说明与技术路线</h2>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Background</span>
-              <h3>项目背景</h3>
-            </div>
-            <p>
-              水面场景中的船舶、浮标、人员与码头目标检测，对港口安全、巡检辅助与水域监控具有实际意义。
-              本课题基于 YOLOv8 构建检测系统，并通过注意力机制与多尺度特征融合改进模型表现。
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Pipeline</span>
-              <h3>技术流程</h3>
-            </div>
-            <ol class="step-list">
-              <li>数据审计与标注质量检查</li>
-              <li>YOLOv8n 基线训练与测试</li>
-              <li>ECA 与 BiFPN 模块消融实验</li>
-              <li>鲁棒性分组测试与系统可视化展示</li>
-            </ol>
-          </article>
-
-          <article class="feature-card">
-            <div class="card-heading">
-              <span class="eyebrow">Deployment</span>
-              <h3>后续接入方式</h3>
-            </div>
-            <ul class="bullet-list">
-              <li>当前页面为静态原型，可直接转 Flask / FastAPI + 前端页面。</li>
-              <li>检测页后续可对接 `src/infer.py` 或导出的 ONNX 接口。</li>
-              <li>模型对比页可直接读取实验汇总 CSV 动态渲染。</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script src="./app.js"></script>
-</body>
+    <script src="./app.js"></script>
+  </body>
 </html>

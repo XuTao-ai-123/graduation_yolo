@@ -1,0 +1,4 @@
+﻿split,images,boxes,ship,boat,buoy,person,dock
+train,3842,5282,2526,1754,65,288,649
+val,1097,1433,658,490,22,86,177
+test,551,729,333,253,5,36,102

@@ -83,13 +83,13 @@ python scripts\eval\summarize_runs.py --runs-root models --output results\tables
 python scripts\eval\refresh_local_evidence.py --project-root .
 ```
 
-AutoDL 绠€娲佽缁冭繘搴︾洃鐪嬶細
+AutoDL 简洁训练进度监看：
 ```bash
 cd /root/autodl-tmp/graduation_yolo
 bash scripts/remote/autodl_watch_progress.sh --run-name yolov8n_cbam_neck_bifpn --interval 60
 ```
 
-鍙湅涓€娆″綋鍓嶈繘搴︼細
+只看一次当前进度：
 ```bash
 cd /root/autodl-tmp/graduation_yolo
 bash scripts/remote/autodl_watch_progress.sh --run-name yolov8n_cbam_neck_bifpn --once
